@@ -2,7 +2,7 @@
 
 # Build the PWA and its complete browser backend, including adaptive MKV/HEVC
 # playback support. The heavy JavaScript build runs only once per deployment.
-FROM node:24-alpine AS build
+FROM node:25-alpine AS build
 
 RUN apk add --no-cache python3 make g++ git
 
@@ -26,7 +26,7 @@ RUN pnpm nx build web-backend
 # better-sqlite3 is the backend's only native Node dependency. Build it for
 # Render's Alpine runtime even though ZenPlay currently keeps client state in
 # the browser and does not require a persistent server database.
-FROM node:24-alpine AS native
+FROM node:25-alpine AS native
 
 RUN apk add --no-cache python3 make g++
 
@@ -36,7 +36,7 @@ RUN BETTER_SQLITE3_VERSION="$(node -p 'require("./root-package.json").dependenci
     && npm init -y >/dev/null \
     && npm install --omit=dev --no-audit --no-fund "better-sqlite3@${BETTER_SQLITE3_VERSION}"
 
-FROM node:24-alpine AS runtime
+FROM node:25-alpine AS runtime
 
 RUN apk add --no-cache ffmpeg
 
